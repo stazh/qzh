@@ -19,4 +19,6 @@ Unter diesem Link befindet sich auch eine Anleitung zum Taggen von Quellenstück
 
 ## Hinweis für das Deployment auf dem Server
 
-Manchmal werden bei Import eines neuen .xar-Files in die eXist-db einige Dateien nicht übernommen. Bei einem Test betraf dies das File `transform/qzh-web.xql` (=> In der eXist-db war anschliessend ein veralteter Stand der Datei vorhanden, obwohl sich innerhalb der .xar-Datei das neue File befindet). Ein solcher Fehler äussert sich zum Beispiel dadurch, dass Quellenstücke nicht angezeigt werden können und stattdessen eine Fehlermeldung auf dem Bildschirm erscheint. In diesem Fall kann das betroffene File (oder die betroffenen Files) in der eXide geöffnet werden und der aktualisierte Inhalt manuell in das File eingefügt werden. Anschliessend muss die Datei in der eXide gesichert werden, damit die Änderungen wirksam werden.
+Die Dateien im Ordner `transform/` sind weder im Repository noch im .xar-File enthalten. `post-install.xql` erzeugt sie bei jeder Installation aus den ODDs in `resources/odd`.
+
+Können Quellenstücke nach einem Deployment nicht angezeigt werden und erscheint stattdessen eine Fehlermeldung, hilft ein Blick in `/db/apps/qzh/transform`: Liegt dort eine Datei `*.invalid.xql`, liess sich die ODD für diesen Ausgabemodus nicht kompilieren. In diesem Fall die ODD korrigieren und die App neu installieren.
