@@ -360,6 +360,12 @@ declare variable $config:odd-available := ( $config:default-odd, "qzh-norm.odd" 
  :)
 declare variable $config:odd-internal := "docx.odd";
 
+(:~
+ : Output modes for which transformation modules are generated from the ODDs
+ : (see post-install.xql) and which are referenced in modules/pm-config.xql.
+ :)
+declare variable $config:odd-media := ("web", "print", "latex", "epub", "fo");
+
 declare variable $config:odd-root := $config:app-root || "/resources/odd";
 
 declare variable $config:schema-odd := doc($config:odd-root || "/TEI_Schema_QZH.odd")/*;
