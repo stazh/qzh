@@ -92,23 +92,6 @@ declare function local:generate-code($collection as xs:string) {
     )
 };
 
-(:~
- : Generate the content of modules/pm-config.xql for the output modes in $config:odd-media.
- : The output-modes parameter of pmc:generate-pm-config only exists from tei-publisher-lib 6 on.
- : Without it, lib 6 would also reference output modes (e.g. docx) for which no transformation
- : modules are generated, which breaks pm-config.xql. Older versions of the library only provide
- : the 3-argument variant, so the 4-argument function is looked up dynamically.
- :)
-declare function local:generate-pm-config() {
-    let $odds := ($config:odd-available, $config:odd-internal)
-    let $generate := function-lookup(QName("http://www.tei-c.org/tei-simple/xquery/config", "generate-pm-config"), 4)
-    return
-        if (exists($generate)) then
-            $generate($odds, $config:default-odd, $config:odd-root, $config:odd-media)
-        else
-            pmc:generate-pm-config($odds, $config:default-odd, $config:odd-root)
-};
-
 (: API needs dba rights for LaTeX and app generation. The module is owned by admin,
  : so the app user cannot modify a script which runs with dba privileges. :)
 sm:chown(xs:anyURI($target || "/modules/lib/api-dba.xql"), "admin"),
@@ -118,6 +101,8 @@ sm:chmod(xs:anyURI($target || "/modules/lib/api-dba.xql"), "rwxr-Sr-x"),
 local:mkcol($target, "transform"),
 local:generate-code($target),
 local:create-data-collection(),
-let $pmuConfig := local:generate-pm-config()
+(: Pass the output modes explicitly: the 3-argument default of tei-publisher-lib 6 also includes
+ : modes (e.g. docx) for which no transformation modules are generated, which breaks pm-config.xql. :)
+let $pmuConfig := pmc:generate-pm-config(($config:odd-available, $config:odd-internal), $config:default-odd, $config:odd-root, $config:odd-media)
 return
     xmldb:store($config:app-root || "/modules", "pm-config.xql", $pmuConfig, "application/xquery")
