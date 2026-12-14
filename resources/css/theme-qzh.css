@@ -425,6 +425,65 @@ pb-collapse.advanced-search h4.advanced-search__trigger {
     font-weight: 600;
 }
 
+/* "Gehe zu": Sprung zu einem Quellenstück über die Stücknummer */
+.goto-form {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0 1rem;
+}
+
+.goto-form__label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.goto-form__text {
+    white-space: nowrap;
+}
+
+.goto-form__input {
+    width: 7rem;
+    padding: .35rem .5rem;
+    font: inherit;
+    font-size: .95em;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 3px;
+    background: #fff;
+    color: #222;
+}
+
+.goto-form__button {
+    padding: .35rem .7rem;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.goto-form__button:hover,
+.goto-form__button:focus {
+    background: rgba(255, 255, 255, .15);
+}
+
+.drawer-menu .goto-form {
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.drawer-menu .goto-form__label {
+    flex-wrap: wrap;
+}
+
+.drawer-menu .goto-form__input,
+.drawer-menu .goto-form__button {
+    border-color: currentColor;
+}
+
 ul.control-list {
     list-style-type: none;
     padding: 0;

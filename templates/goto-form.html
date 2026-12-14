@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- "Gehe zu": Sprung zu einem Quellenstück über die Stücknummer, eingebunden in Menüleiste und Drawer -->
+<form class="goto-form" action="${app}/goto" method="get" role="search" data-template="pages:parse-params">
+    <label class="goto-form__label">
+        <span class="goto-form__text"><pb-i18n key="goto.label">Gehe zu Stück</pb-i18n></span>
+        <input class="goto-form__input" type="text" name="nr" required="required" autocomplete="off" size="9" placeholder="QZH 301" data-i18n="[placeholder]goto.placeholder;[title]goto.title" title="Stücknummer eingeben, z. B. 301 oder QZH 301"/>
+    </label>
+    <button class="goto-form__button" type="submit" data-i18n="[title]goto.button" title="Gehe zu">→</button>
+    <span class="goto-form__notfound" hidden="hidden"><pb-i18n key="goto.notfound">Kein Stück mit dieser Nummer</pb-i18n></span>
+    <script>
+        (function () {
+            if (window.qzhGotoInit) { return; }
+            window.qzhGotoInit = true;
+            document.addEventListener('submit', function (ev) {
+                var form = ev.target;
+                if (!form.classList || !form.classList.contains('goto-form')) { return; }
+                ev.preventDefault();
+                var input = form.querySelector('.goto-form__input');
+                var notFound = form.querySelector('.goto-form__notfound');
+                input.setCustomValidity('');
+                fetch(form.action + '?format=json&amp;nr=' + encodeURIComponent(input.value), { credentials: 'same-origin' })
+                    .then(function (response) { return response.json(); })
+                    .then(function (result) {
+                        if (result.found) {
+                            window.location.href = form.action.replace(/goto$/, '') + result.path;
+                        } else {
+                            input.setCustomValidity(notFound.textContent.trim());
+                            input.reportValidity();
+                        }
+                    })
+                    .catch(function () { form.submit(); });
+            });
+            document.addEventListener('input', function (ev) {
+                if (ev.target.classList &amp;&amp; ev.target.classList.contains('goto-form__input')) {
+                    ev.target.setCustomValidity('');
+                }
+            });
+        })();
+    </script>
+</form>
