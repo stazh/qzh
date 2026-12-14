@@ -425,63 +425,57 @@ pb-collapse.advanced-search h4.advanced-search__trigger {
     font-weight: 600;
 }
 
-/* "Gehe zu": Sprung zu einem Quellenstück über die Stücknummer */
+/* "Gehe zu": Sprung zu einem Quellenstück über die Stücknummer (Suchbereich) */
 .goto-form {
     display: flex;
-    align-items: center;
-    gap: .4rem;
-    margin: 0 1rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #ddd;
 }
 
 .goto-form__label {
     display: flex;
-    align-items: center;
-    gap: .5rem;
+    flex-direction: column;
+    gap: .3rem;
 }
 
 .goto-form__text {
-    white-space: nowrap;
+    font-size: .85rem;
+    color: #555;
 }
 
 .goto-form__input {
-    width: 7rem;
-    padding: .35rem .5rem;
+    width: 9rem;
+    padding: .4rem .5rem;
     font: inherit;
-    font-size: .95em;
-    border: 1px solid rgba(255, 255, 255, .7);
+    border: 1px solid #999;
     border-radius: 3px;
     background: #fff;
     color: #222;
 }
 
+.goto-form__input:focus {
+    outline: 2px solid var(--pb-brand-color);
+    outline-offset: 0;
+}
+
 .goto-form__button {
-    padding: .35rem .7rem;
+    padding: .4rem .8rem;
     font: inherit;
     font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, .7);
+    border: 1px solid var(--pb-brand-color);
     border-radius: 3px;
-    background: transparent;
-    color: inherit;
+    background: var(--pb-brand-color);
+    color: #fff;
     cursor: pointer;
 }
 
 .goto-form__button:hover,
 .goto-form__button:focus {
-    background: rgba(255, 255, 255, .15);
-}
-
-.drawer-menu .goto-form {
-    flex-wrap: wrap;
-    margin: 0;
-}
-
-.drawer-menu .goto-form__label {
-    flex-wrap: wrap;
-}
-
-.drawer-menu .goto-form__input,
-.drawer-menu .goto-form__button {
-    border-color: currentColor;
+    filter: brightness(1.1);
 }
 
 ul.control-list {
