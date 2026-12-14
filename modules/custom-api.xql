@@ -231,7 +231,7 @@ declare function api:people($request as map(*)) {
             return
                 if ($isNonGND) then
                     (: Build key from source document (e.g. "QZH_085") + normalized person name :)
-                    let $source := replace($id, ("_" || substring-after(substring-after($id, "_"), "_")), "")
+                    let $source := replace($id, "^([^_]+_[^_]+)_.*$", "$1")
                     let $name := normalize-space($p/tei:persName[@type='full']/text())
                     return $source || "||" || $name
                 else
@@ -242,7 +242,7 @@ declare function api:people($request as map(*)) {
             return $p[1]
     let $sorted_people := for $people in $people
                             let $id := $people/@xml:id/string()
-                            let $source := replace($id, ("_" || substring-after(substring-after($id, "_"), "_")), "")
+                            let $source := replace($id, "^([^_]+_[^_]+)_.*$", "$1")
                             order by $people/tei:persName[@type='sorted_full'] ascending, $source ascending
                             return
                                 $people
@@ -257,7 +257,7 @@ declare function api:people($request as map(*)) {
         (: Append source document ID as secondary sort key so that entries with the
            same name are ordered by document number (e.g. QZH 001 before QZH 002) :)
         let $id := $person/@xml:id/string()
-        let $source := replace($id, ("_" || substring-after(substring-after($id, "_"), "_")), "")
+        let $source := replace($id, "^([^_]+_[^_]+)_.*$", "$1")
         let $sortKey := lower-case($nameKey) || " " || $source
         return
             [lower-case($sortKey), $label, $person]
@@ -309,7 +309,7 @@ declare function api:output-person($list, $letter as xs:string, $view as xs:stri
             let $dates := $person?3/tei:dateOfTheSource/text()
             let $letterParam := if ($letter = "Alle") then substring($person?3/tei:persName[@type='full']/text(), 1, 1) else $letter
             let $params := "category=" || $letterParam || "&amp;view=" || $view || "&amp;search=" || $search
-            let $sourceTitle := replace(replace($person?3/@xml:id, ("_" || substring-after(substring-after($person?3/@xml:id, "_"), "_")), ""), "_", " ")
+            let $sourceTitle := replace(replace($person?3/@xml:id, "^([^_]+_[^_]+)_.*$", "$1"), "_", " ")
             let $hasGNDIdenifier := starts-with($person?3/@xml:id, "GND_")
             let $hasDateInformation := $dates and $dates != ""
             let $shouldDisplaySourceTitle := starts-with($person?3/@xml:id, "QZH_") and not($hasGNDIdenifier)
@@ -566,7 +566,7 @@ declare function api:places($request as map(*)) {
             let $isNonLOC := starts-with($id, "QZH_")
             return
                 if ($isNonLOC) then
-                    let $source := replace($id, ("_" || substring-after(substring-after($id, "_"), "_")), "")
+                    let $source := replace($id, "^([^_]+_[^_]+)_.*$", "$1")
                     let $name := $names($id)
                     return $source || "||" || $name
                 else
@@ -579,7 +579,7 @@ declare function api:places($request as map(*)) {
     (: Sort by name, then by source document number for entries with the same name :)
     let $sorted := sort($places, "?lang=de-DE", function($place) {
         let $id := $place/@xml:id/string()
-        let $source := replace($id, ("_" || substring-after(substring-after($id, "_"), "_")), "")
+        let $source := replace($id, "^([^_]+_[^_]+)_.*$", "$1")
         return lower-case($names($id)) || " " || $source
     })
     
@@ -634,7 +634,7 @@ declare function api:output-place($list, $category as xs:string, $search as xs:s
         let $type := substring-before($place/tei:trait[@type="type"][1]/tei:label/text(), "/")
         let $coords := tokenize($place/tei:location/tei:geo)
         let $isNonIdentified := starts-with($place/@xml:id, "QZH_")
-        let $sourceTitle := if ($isNonIdentified) then replace(replace($place/@xml:id, ("_" || substring-after(substring-after($place/@xml:id, "_"), "_")), ""), "_", " ") else ()
+        let $sourceTitle := if ($isNonIdentified) then replace(replace($place/@xml:id, "^([^_]+_[^_]+)_.*$", "$1"), "_", " ") else ()
         return
             element span {
                 attribute class { "place" },
