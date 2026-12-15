@@ -5,6 +5,13 @@
     "comment": "Comment",
     "addFill": "Additional Filiations"
   },
+  "goto": {
+      "label": "Go to item",
+      "placeholder": "e.g. 301",
+      "title": "Enter an item number, e.g. 301 or QZH 301",
+      "button": "Go to",
+      "notfound": "No item with this number"
+  },
   "navigation": {
     "next": "next text",
     "prev": "previous text"

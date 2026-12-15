@@ -5,6 +5,13 @@
     "comment": "Commentaire",
     "addFill": "Présentation de la situation de tradition"
   },
+  "goto": {
+      "label": "Aller à la pièce",
+      "placeholder": "p. ex. 301",
+      "title": "Saisir un numéro de pièce, p. ex. 301 ou QZH 301",
+      "button": "Aller à",
+      "notfound": "Aucune pièce avec ce numéro"
+  },
   "navigation": {
     "next": "texte suivant",
     "prev": "texte précédent"

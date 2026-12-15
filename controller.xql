@@ -45,6 +45,14 @@ else if ($exist:path eq '/api.html') then
         <forward url="{$exist:controller}/templates/api.html"/>
     </dispatch>
     
+(: "Gehe zu": Sprung zu einem Quellenstück über die Stücknummer :)
+else if ($exist:path eq '/goto') then
+    <dispatch xmlns="http://exist.sourceforge.net/NS/exist">
+        <forward url="{$exist:controller}/modules/goto.xql">
+            <set-header name="Cache-Control" value="no-cache"/>
+        </forward>
+    </dispatch>
+
 (: static resources from the resources, transform, templates, odd or modules subirectories are directly returned :)
 else if (matches($exist:path, "^.*/(resources|transform|templates)/.*$")
     or matches($exist:path, "^.*/odd/.*\.css$")
