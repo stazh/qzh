@@ -5,6 +5,13 @@
     "comment": "Kommentar",
     "addFill": "Weitere Überlieferungen"
   },
+  "goto": {
+      "label": "Gehe zu Stück",
+      "placeholder": "z. B. 301",
+      "title": "Stücknummer eingeben, z. B. 301 oder QZH 301",
+      "button": "Gehe zu",
+      "notfound": "Kein Stück mit dieser Nummer"
+  },
   "navigation": {
     "next": "zum nächsten Stück",
     "prev": "zum vorherigen Stück"

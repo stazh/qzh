@@ -12,6 +12,8 @@
 
     <div class="card-content card-padding">
 
+        <div data-template="templates:include" data-template-path="templates/goto-form.html"/>
+
         <pb-search submit-buttons="true" id="search-form" action="${app}/search.html" subforms="#options" subscribe="search" data-template="pages:parse-params" value="${query}" submit-on-load="submit-on-load" redirect="redirect" data-i18n="[place-holder]search-query-attr">
             <input type="hidden" name="type" value="text"/>
             <input type="hidden" name="refresh" value="true"/>
