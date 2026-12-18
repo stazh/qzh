@@ -99,6 +99,9 @@ declare function nav:sort($sortBy as xs:string, $items as element()*) {
     switch ($sortBy)
         case "date" return
             sort($items, (), ft:field(?, "idno"))
+        case "idno" return
+            (: numerisch sortieren, damit z. B. QZH_1466 nach QZH_798 kommt und nicht zwischen QZH_146 und QZH_147 :)
+            sort($items, 'http://www.w3.org/2013/collation/UCA?numeric=yes', ft:field(?, "idno"))
         default return
             sort($items, 'http://www.w3.org/2013/collation/UCA', ft:field(?, $sortBy))
 };
